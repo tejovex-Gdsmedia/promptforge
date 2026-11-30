@@ -3,9 +3,12 @@
   "Features": "Funktionen",
   "Pricing": "Preise",
   "StartForging": "Loslegen",
+  "ExploreFeatures": "Funktionen entdecken",
+  "GetStartedFree": "Kostenlos starten",
   "TheForge": "Die Schmiede",
-  "GenerateExpertPrompt": "Experten-Prompt generieren",
+  "ForgeWorkspace": "Schmiede-Arbeitsbereich",
   "Profession": "Beruf",
   "YourRawIdea": "Deine rohe Idee",
+  "GenerateExpertPrompt": "Experten-Prompt generieren",
   "Forging": "Schmiedet..."
 }

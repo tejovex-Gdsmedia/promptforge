@@ -8,6 +8,7 @@ export interface Prompt {
   user_id: string | null;
   folder_id: string | null;
   is_optimized: boolean;
+  is_public?: boolean;
   created_at: string;
 }
 
@@ -83,6 +84,36 @@ export async function updatePromptOutput(id: string, output: string, userId: str
     return false;
   }
   return true;
+}
+
+export async function setPromptPublic(id: string, userId: string, isPublic: boolean): Promise<boolean> {
+  const db = getServiceSupabase();
+  const { error } = await db
+    .from("prompts")
+    .update({ is_public: isPublic })
+    .eq("id", id)
+    .eq("user_id", userId);
+
+  if (error) {
+    console.error("setPromptPublic error:", error.message);
+    return false;
+  }
+  return true;
+}
+
+export async function getPublicPrompt(id: string): Promise<Prompt | null> {
+  const db = getServiceSupabase();
+  const { data, error } = await db
+    .from("prompts")
+    .select("id, profession, input, output, is_optimized, created_at, is_public")
+    .eq("id", id)
+    .eq("is_public", true)
+    .single();
+
+  if (error || !data) {
+    return null;
+  }
+  return data as Prompt;
 }
 
 export async function deletePrompt(id: string, userId: string): Promise<boolean> {

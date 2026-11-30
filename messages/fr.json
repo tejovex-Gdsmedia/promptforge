@@ -3,7 +3,12 @@
   "Features": "Fonctionnalités",
   "Pricing": "Tarifs",
   "StartForging": "Commencer à Forger",
+  "ExploreFeatures": "Explorer les Fonctionnalités",
+  "GetStartedFree": "Commencer Gratuitement",
   "TheForge": "La Forge",
+  "ForgeWorkspace": "Espace de Forge",
+  "Profession": "Profession",
+  "YourRawIdea": "Votre Idée Brute",
   "GenerateExpertPrompt": "Générer un Prompt Expert",
-  "Profession": "Profession"
+  "Forging": "Forge en cours..."
 }

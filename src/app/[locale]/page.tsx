@@ -4,8 +4,12 @@ import NoiseOverlay from "@/components/shared/NoiseOverlay";
 import { ArrowRight, Sparkles, Shield, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useTranslations, useLocale } from "next-intl";
 
 export default function LandingPage() {
+  const t = useTranslations();
+  const locale = useLocale();
+  const forgeHref = `/${locale}/dashboard/forge`;
   return (
     <div className="min-h-screen bg-void text-text-primary overflow-x-hidden">
       <NoiseOverlay />
@@ -26,9 +30,9 @@ export default function LandingPage() {
             <span className="text-lg sm:text-xl font-semibold tracking-tight">PromptForge</span>
           </Link>
           <div className="flex items-center gap-2 sm:gap-4">
-            <Link href="#features" className="hidden sm:inline-block text-sm text-text-secondary hover:text-white transition-colors px-4 py-2">Features</Link>
-            <Link href="#pricing" className="hidden sm:inline-block text-sm text-text-secondary hover:text-white transition-colors px-4 py-2">Pricing</Link>
-            <a href="/en/dashboard/forge" className="text-sm bg-white text-void px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-medium hover:bg-[#f0f0f0] transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)] whitespace-nowrap">Get Started</a>
+            <Link href="#features" className="hidden sm:inline-block text-sm text-text-secondary hover:text-white transition-colors px-4 py-2">{t("Features")}</Link>
+            <Link href="#pricing" className="hidden sm:inline-block text-sm text-text-secondary hover:text-white transition-colors px-4 py-2">{t("Pricing")}</Link>
+            <a href={forgeHref} className="text-sm bg-white text-void px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-medium hover:bg-[#f0f0f0] transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)] whitespace-nowrap">{t("GetStarted")}</a>
           </div>
         </nav>
 
@@ -62,14 +66,14 @@ export default function LandingPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
             >
-              <a href="/en/dashboard/forge" className="inline-flex items-center justify-center gap-2.5 bg-white text-void px-8 py-4 rounded-full font-semibold text-base shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:bg-[#f0f0f0] hover:shadow-[0_0_50px_rgba(255,255,255,0.35)] transition-all duration-500 hover:-translate-y-0.5">
-                Start Forging <ArrowRight className="w-4 h-4" />
+              <a href={forgeHref} className="inline-flex items-center justify-center gap-2.5 bg-white text-void px-8 py-4 rounded-full font-semibold text-base shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:bg-[#f0f0f0] hover:shadow-[0_0_50px_rgba(255,255,255,0.35)] transition-all duration-500 hover:-translate-y-0.5">
+                {t("StartForging")} <ArrowRight className="w-4 h-4" />
               </a>
               <Link
-                href="/en/dashboard/forge"
+                href={forgeHref}
                 className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full border border-glass-border text-white hover:border-glow hover:bg-glass transition-all duration-300"
               >
-                Explore Features
+                {t("ExploreFeatures")}
               </Link>
             </motion.div>
           </div>
@@ -177,7 +181,7 @@ export default function LandingPage() {
           <GlassCard className="p-6 sm:p-12">
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl mb-4 md:mb-6">Start Free. Scale as you grow.</h2>
             <p className="text-text-secondary text-base sm:text-lg mb-8">Unlimited generations with the core engine. Pro unlocks history, favorites, multi-language, and team collaboration.</p>
-            <a href="/en/dashboard/forge" className="inline-block bg-white text-void px-10 py-4 rounded-full font-bold text-lg hover:bg-[#f0f0f0] shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all hover:-translate-y-1">Get Started for Free</a>
+            <a href={forgeHref} className="inline-block bg-white text-void px-10 py-4 rounded-full font-bold text-lg hover:bg-[#f0f0f0] shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all hover:-translate-y-1">{t("GetStartedFree")}</a>
           </GlassCard>
         </section>
 

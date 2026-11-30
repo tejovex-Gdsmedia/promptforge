@@ -3,7 +3,12 @@
   "Features": "الميزات",
   "Pricing": "التسعير",
   "StartForging": "ابدأ التشكيل",
+  "ExploreFeatures": "استكشف الميزات",
+  "GetStartedFree": "ابدأ مجانًا",
   "TheForge": "المصنع",
+  "ForgeWorkspace": "مساحة التشكيل",
+  "Profession": "التخصص",
+  "YourRawIdea": "فكرتك الأولية",
   "GenerateExpertPrompt": "انشئ طلبًا احترافيًا",
-  "Profession": "التخصص"
+  "Forging": "جارٍ التشكيل..."
 }

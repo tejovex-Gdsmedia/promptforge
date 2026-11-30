@@ -6,11 +6,14 @@ import { useUIStore } from "@/lib/store/uiStore";
 import { useState } from "react";
 import { toast } from "sonner";
 
+const FOLDER_COLORS = ["#ffffff", "#C9B38B", "#F87171", "#60A5FA", "#4ADE80", "#FBBF24", "#C084FC"];
+
 export default function FolderSidebar({ prompts = [] }: { prompts?: any[] }) {
   const { folders, activeFolder, setActiveFolder, activeProfession, setActiveProfession, setFolders } = useUIStore();
   const [isCreating, setIsCreating] = useState(false);
   const [newFolderName, setNewFolderName] = useState("");
   const [newFolderProf, setNewFolderProf] = useState("");
+  const [newFolderColor, setNewFolderColor] = useState(FOLDER_COLORS[0]);
 
   const handleAddField = async () => {
     if (!newFolderName) return;
@@ -18,7 +21,8 @@ export default function FolderSidebar({ prompts = [] }: { prompts?: any[] }) {
       const res = await fetch("/api/folders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: newFolderName, profession: newFolderProf || null }),
+        credentials: "include",
+        body: JSON.stringify({ name: newFolderName, color: newFolderColor, profession: newFolderProf || null }),
       });
       if (res.ok) {
         const { folder } = await res.json();
@@ -26,6 +30,7 @@ export default function FolderSidebar({ prompts = [] }: { prompts?: any[] }) {
         setIsCreating(false);
         setNewFolderName("");
         setNewFolderProf("");
+        setNewFolderColor(FOLDER_COLORS[0]);
         toast.success("Folder created");
       } else {
         toast.error("Failed to create folder");
@@ -63,6 +68,18 @@ export default function FolderSidebar({ prompts = [] }: { prompts?: any[] }) {
                 value={newFolderProf}
                 onChange={e => setNewFolderProf(e.target.value)}
             />
+            <div className="flex items-center gap-1.5">
+              {FOLDER_COLORS.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setNewFolderColor(c)}
+                  className={`w-5 h-5 rounded-full border-2 transition-all ${newFolderColor === c ? "border-white scale-110" : "border-transparent"}`}
+                  style={{ backgroundColor: c }}
+                  aria-label={`Color ${c}`}
+                />
+              ))}
+            </div>
             <div className="flex justify-end gap-2">
                 <button onClick={() => setIsCreating(false)}><X className="w-4 h-4 text-text-muted"/></button>
                 <button onClick={handleAddField}><Check className="w-4 h-4 text-green-400"/></button>
@@ -104,6 +121,10 @@ export default function FolderSidebar({ prompts = [] }: { prompts?: any[] }) {
                       activeFolder?.id === folder.id ? "bg-white/10" : "hover:bg-white/5"
                     }`}
                   >
+                    <span
+                      className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/20"
+                      style={{ backgroundColor: folder.color || "#ffffff" }}
+                    />
                     <Folder className="w-4 h-4" />
                     {folder.name}
                   </button>

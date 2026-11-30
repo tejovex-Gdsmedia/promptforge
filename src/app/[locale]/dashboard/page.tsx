@@ -15,6 +15,8 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [userId, setUserId] = useState<string | null>(null);
 
+  const [sessionChecked, setSessionChecked] = useState(false);
+
   useEffect(() => {
     fetch("/api/auth/session", { credentials: "include" })
       .then((res) => {
@@ -22,31 +24,26 @@ export default function DashboardPage() {
         return res.json();
       })
       .then((data) => {
-        console.log("SESSION RESPONSE:", data);
         if (data?.user?.id) {
           setUserId(data.user.id);
         } else {
-          console.log("No user logged in — showing empty stats");
           setUserId(null);
-          setStats({ total: 0, optimizedPercent: 0, byProfession: [], recentActivity: [] });
-          setLoading(false);
         }
       })
       .catch((e) => {
         console.error("Session fetch error:", e);
         setUserId(null);
-        setStats({ total: 0, optimizedPercent: 0, byProfession: [], recentActivity: [] });
-        setLoading(false);
-      });
+      })
+      .finally(() => setSessionChecked(true));
   }, []);
 
   useEffect(() => {
-    if (userId === null) {
+    if (!sessionChecked) return;
+    if (!userId) {
       setStats({ total: 0, optimizedPercent: 0, byProfession: [], recentActivity: [] });
       setLoading(false);
       return;
     }
-    if (!userId) return;
     // Analytics pulls directly from user history (same DB table as /history)
     fetch(`/api/prompts?userId=${userId}&limit=1000`, { credentials: "include" })
       .then((res) => {
@@ -72,7 +69,7 @@ export default function DashboardPage() {
         toast.error("Failed to load analytics");
         setLoading(false);
       });
-  }, [userId]);
+  }, [userId, sessionChecked]);
 
   if (loading) return (
     <div className="min-h-screen bg-void text-text-primary p-6 pt-10 flex items-center justify-center">
