@@ -35,6 +35,12 @@ export default function HistoryPage() {
         promptsRes.json(),
         foldersRes.json()
       ]);
+      if (!promptsRes.ok) {
+        toast.error(`Failed to load prompts: ${promptsData.error || promptsRes.status}`);
+      }
+      if (!foldersRes.ok) {
+        toast.error(`Failed to load folders: ${foldersData.error || foldersRes.status}`);
+      }
       setPrompts(promptsData.prompts || []);
       setFolders(foldersData.folders || []);
     } catch {

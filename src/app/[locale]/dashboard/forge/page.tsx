@@ -112,11 +112,12 @@ export default function ForgePage() {
           })
         });
         const saveData = await saveRes.json();
-        if (saveData.prompt?.id) {
+        if (saveRes.ok && saveData.prompt?.id) {
           setSavedPromptId(saveData.prompt.id);
           toast.success("Prompt forged & saved!");
-        } else { console.log("No prompt ID returned by API:", saveData);
-          toast.success("Prompt forged!");
+        } else {
+          console.error("Save failed:", saveRes.status, saveData);
+          toast.error(`Prompt forged, but saving failed: ${saveData.error || saveRes.status}`);
         }
       } catch (e: any) {
         console.error("Save error:", e);
