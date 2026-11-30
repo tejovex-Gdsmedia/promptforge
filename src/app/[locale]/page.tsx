@@ -4,6 +4,7 @@ import NoiseOverlay from "@/components/shared/NoiseOverlay";
 import { ArrowRight, Sparkles, Shield, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 
 export default function LandingPage() {
@@ -24,9 +25,7 @@ export default function LandingPage() {
         {/* Navigation */}
         <nav className="flex items-center justify-between mb-20 md:mb-32 gap-3">
           <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-[0_0_20px_rgba(37,99,235,0.3)]">
-              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
-            </div>
+            <Image src="/tejovex-logo.png" alt="Tejovex" width={36} height={36} className="w-8 h-8 sm:w-9 sm:h-9 object-contain" priority />
             <span className="text-lg sm:text-xl font-semibold tracking-tight">PromptForge</span>
           </Link>
           <div className="flex items-center gap-2 sm:gap-4">
