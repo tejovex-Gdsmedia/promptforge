@@ -33,7 +33,7 @@ export default function SignUpPage() {
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-void p-6">
-        <Toaster theme="dark" />
+        <Toaster theme="light" />
         <GlassCard className="p-8 w-full max-w-sm">
             <h1 className="text-2xl font-serif mb-8 text-center text-text-primary">Create an Account</h1>
 
@@ -53,7 +53,7 @@ export default function SignUpPage() {
                     required
                 />
                 <button
-                    className="w-full bg-glow hover:bg-glow/90 text-white p-3 rounded-xl font-medium text-sm transition-all shadow-lg shadow-glow/10"
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-xl font-medium text-sm transition-all shadow-lg shadow-blue-600/20"
                     disabled={loading}
                 >
                     {loading ? 'Signing up...' : 'Sign Up'}
@@ -62,7 +62,7 @@ export default function SignUpPage() {
 
             <div className="mt-6 text-center text-sm text-text-muted">
                 Already have an account?{' '}
-                <Link href="/auth/sign-in" className="text-glow hover:underline">
+                <Link href="/auth/sign-in" className="text-blue-600 hover:underline">
                     Sign In
                 </Link>
             </div>

@@ -45,14 +45,14 @@ function SignInForm() {
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-void p-6">
-        <Toaster theme="dark" />
+        <Toaster theme="light" />
         <GlassCard className="p-8 w-full max-w-sm">
             <h1 className="text-2xl font-serif mb-8 text-center text-text-primary">Sign In to PromptForge</h1>
 
             <div className="flex flex-col gap-3">
                 <button
                   onClick={handleGoogleSignIn}
-                  className="w-full bg-white/5 hover:bg-white/10 text-text-primary p-3 rounded-xl border border-glass-border transition-colors font-medium text-sm"
+                  className="w-full bg-glass hover:bg-blue-50 text-text-primary p-3 rounded-xl border border-glass-border transition-colors font-medium text-sm"
                 >
                     Sign In with Google
                 </button>
@@ -78,7 +78,7 @@ function SignInForm() {
                     onChange={e => setPassword(e.target.value)}
                 />
                 <button
-                    className="w-full bg-glow hover:bg-glow/90 text-white p-3 rounded-xl font-medium text-sm transition-all shadow-lg shadow-glow/10"
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-xl font-medium text-sm transition-all shadow-lg shadow-blue-600/20"
                     disabled={loading}
                 >
                     {loading ? 'Signing in...' : 'Sign In'}
@@ -87,7 +87,7 @@ function SignInForm() {
 
             <div className="mt-6 text-center text-sm text-text-muted">
                 Don't have an account?{' '}
-                <Link href="/auth/sign-up" className="text-glow hover:underline">
+                <Link href="/auth/sign-up" className="text-blue-600 hover:underline">
                     Sign Up
                 </Link>
             </div>

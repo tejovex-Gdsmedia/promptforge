@@ -38,10 +38,10 @@ export default function SharedPromptPage({ params }: { params: Promise<{ id: str
 
   return (
     <div className="min-h-screen bg-void text-text-primary overflow-x-hidden">
-      <Toaster theme="dark" position="top-right" />
+      <Toaster theme="light" position="top-right" />
       <NoiseOverlay />
       <main className="relative z-10 max-w-3xl mx-auto px-6 pt-20 pb-20">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-white mb-10">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-text-primary mb-10">
           <Sparkles className="w-4 h-4" /> PromptForge
         </Link>
 
@@ -56,7 +56,7 @@ export default function SharedPromptPage({ params }: { params: Promise<{ id: str
         ) : (
           <>
             <div className="mb-8">
-              <span className="text-xs px-2.5 py-1 rounded-full bg-white/10 text-text-secondary uppercase tracking-wide">
+              <span className="text-xs px-2.5 py-1 rounded-full bg-glass text-text-secondary uppercase tracking-wide">
                 {prompt.profession}
               </span>
               <h1 className="font-serif text-3xl md:text-4xl font-medium mt-4 mb-2">Shared Prompt</h1>
@@ -84,7 +84,7 @@ export default function SharedPromptPage({ params }: { params: Promise<{ id: str
             <div className="mt-10 text-center">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 bg-white text-void px-6 py-3 rounded-full font-medium text-sm hover:bg-[#f0f0f0] transition-all"
+                className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-full font-medium text-sm hover:bg-blue-700 transition-all"
               >
                 Forge your own prompt with PromptForge
               </Link>

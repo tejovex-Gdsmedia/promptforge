@@ -64,7 +64,7 @@ export default function Navbar() {
               key={link.name}
               href={link.path}
               onClick={() => setOpen(false)}
-              className="flex items-center gap-3 text-sm font-medium tracking-wide uppercase text-text-secondary hover:text-gold transition-all duration-300 px-3 py-3 rounded-xl hover:bg-white/5"
+              className="flex items-center gap-3 text-sm font-medium tracking-wide uppercase text-text-secondary hover:text-gold transition-all duration-300 px-3 py-3 rounded-xl hover:bg-glass"
             >
               <link.icon className="w-4 h-4" strokeWidth={1.5} />
               {link.name}

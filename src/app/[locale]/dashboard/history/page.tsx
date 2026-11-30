@@ -86,7 +86,7 @@ export default function HistoryPage() {
 
   return (
     <div className="min-h-screen bg-void text-text-primary overflow-x-hidden">
-      <Toaster theme="dark" position="top-right" />
+      <Toaster theme="light" position="top-right" />
       <NoiseOverlay />
       <div className="flex flex-col lg:flex-row gap-8 pt-28 max-w-7xl mx-auto px-6 pb-20">
         <FolderSidebar prompts={prompts} />
@@ -126,7 +126,7 @@ export default function HistoryPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs px-2 py-0.5 rounded-full bg-white/10 text-text-secondary">
+                        <span className="text-xs px-2 py-0.5 rounded-full bg-glass text-text-secondary">
                           {prompt.profession}
                         </span>
                         {prompt.is_optimized && (
@@ -144,7 +144,7 @@ export default function HistoryPage() {
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         onClick={() => setExpandedId(expandedId === prompt.id ? null : prompt.id)}
-                        className="p-2 hover:bg-white/5 rounded-lg transition-colors text-text-muted"
+                        className="p-2 hover:bg-blue-50 rounded-lg transition-colors text-text-muted"
                         title="Expand"
                       >
                         {expandedId === prompt.id
@@ -156,7 +156,7 @@ export default function HistoryPage() {
                           navigator.clipboard.writeText(prompt.output);
                           toast.success("Copied to clipboard!");
                         }}
-                        className="p-2 hover:bg-white/5 rounded-lg transition-colors text-text-muted"
+                        className="p-2 hover:bg-blue-50 rounded-lg transition-colors text-text-muted"
                         title="Copy output"
                       >
                         <Copy className="w-4 h-4" />

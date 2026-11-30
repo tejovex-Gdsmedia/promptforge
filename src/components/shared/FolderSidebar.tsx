@@ -6,7 +6,7 @@ import { useUIStore } from "@/lib/store/uiStore";
 import { useState } from "react";
 import { toast } from "sonner";
 
-const FOLDER_COLORS = ["#ffffff", "#C9B38B", "#F87171", "#60A5FA", "#4ADE80", "#FBBF24", "#C084FC"];
+const FOLDER_COLORS = ["#2563EB", "#64748B", "#F87171", "#38BDF8", "#4ADE80", "#FBBF24", "#C084FC"];
 
 export default function FolderSidebar({ prompts = [] }: { prompts?: any[] }) {
   const { folders, activeFolder, setActiveFolder, activeProfession, setActiveProfession, setFolders } = useUIStore();
@@ -49,13 +49,13 @@ export default function FolderSidebar({ prompts = [] }: { prompts?: any[] }) {
     <GlassCard className="w-full lg:w-64 lg:shrink-0 p-4 flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <h2 className="font-serif text-lg">Folders</h2>
-        <button onClick={() => setIsCreating(true)} className="p-1 hover:bg-white/10 rounded-md">
+        <button onClick={() => setIsCreating(true)} className="p-1 hover:bg-blue-50 rounded-md">
           <Plus className="w-4 h-4" />
         </button>
       </div>
 
       {isCreating && (
-        <div className="bg-white/5 p-3 rounded-lg flex flex-col gap-2">
+        <div className="bg-slate-50 p-3 rounded-lg flex flex-col gap-2">
             <input
                 placeholder="Folder name"
                 className="bg-deep border border-glass-border p-2 rounded text-sm w-full"
@@ -74,7 +74,7 @@ export default function FolderSidebar({ prompts = [] }: { prompts?: any[] }) {
                   key={c}
                   type="button"
                   onClick={() => setNewFolderColor(c)}
-                  className={`w-5 h-5 rounded-full border-2 transition-all ${newFolderColor === c ? "border-white scale-110" : "border-transparent"}`}
+                  className={`w-5 h-5 rounded-full border-2 transition-all ${newFolderColor === c ? "border-slate-900 scale-110" : "border-transparent"}`}
                   style={{ backgroundColor: c }}
                   aria-label={`Color ${c}`}
                 />
@@ -90,7 +90,7 @@ export default function FolderSidebar({ prompts = [] }: { prompts?: any[] }) {
       <button
         onClick={() => setActiveFolder(null)}
         className={`text-sm w-full text-left p-2 rounded-lg transition-colors ${
-          !activeFolder && !activeProfession ? "bg-white/10" : "hover:bg-white/5"
+          !activeFolder && !activeProfession ? "bg-blue-50 text-text-primary" : "hover:bg-slate-50 text-text-secondary"
         }`}
       >
         All Prompts ({prompts.length})
@@ -105,8 +105,8 @@ export default function FolderSidebar({ prompts = [] }: { prompts?: any[] }) {
           <div key={profession}>
             <button
               onClick={() => setActiveProfession(profession)}
-              className={`text-xs font-medium uppercase tracking-wider mb-2 w-full text-left transition-colors flex justify-between p-1 rounded hover:bg-white/10 ${
-                activeProfession === profession ? "text-white bg-white/5" : "text-text-muted hover:text-white"
+              className={`text-xs font-medium uppercase tracking-wider mb-2 w-full text-left transition-colors flex justify-between p-1 rounded hover:bg-blue-50 ${
+                activeProfession === profession ? "text-text-primary bg-blue-50" : "text-text-muted hover:text-text-primary"
               }`}
             >
               {profession} ({count})
@@ -118,12 +118,12 @@ export default function FolderSidebar({ prompts = [] }: { prompts?: any[] }) {
                     key={folder.id}
                     onClick={() => setActiveFolder(folder)}
                     className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
-                      activeFolder?.id === folder.id ? "bg-white/10" : "hover:bg-white/5"
+                      activeFolder?.id === folder.id ? "bg-blue-50" : "hover:bg-slate-50"
                     }`}
                   >
                     <span
-                      className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/20"
-                      style={{ backgroundColor: folder.color || "#ffffff" }}
+                      className="w-2.5 h-2.5 rounded-full shrink-0 border border-slate-900/10"
+                      style={{ backgroundColor: folder.color || "#2563EB" }}
                     />
                     <Folder className="w-4 h-4" />
                     {folder.name}

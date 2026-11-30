@@ -284,10 +284,10 @@ export default function ForgePage() {
 
   return (
     <div className="min-h-screen bg-void text-text-primary overflow-x-hidden">
-      <Toaster theme="dark" position="top-right" />
+      <Toaster theme="light" position="top-right" />
       <NoiseOverlay />
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full bg-gradient-to-br from-[#1a1a1a] via-[#030303] to-transparent opacity-50 blur-[120px]" />
+        <div className="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full bg-gradient-to-br from-blue-100 via-blue-50 to-transparent opacity-70 blur-[120px]" />
       </div>
       <main className="relative z-10 max-w-4xl mx-auto px-6 pt-28 pb-20">
         <div className="mb-12">
@@ -308,8 +308,8 @@ export default function ForgePage() {
                   onClick={() => setSelected(cat.name)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm border transition-all ${
                     selected === cat.name
-                      ? "bg-white text-void border-white shadow-[0_0_20px_rgba(255,255,255,0.15)]"
-                      : "bg-glass border-glass-border text-text-secondary hover:text-white hover:border-glow"
+                      ? "bg-blue-600 text-white border-blue-600 shadow-[0_0_20px_rgba(37,99,235,0.3)]"
+                      : "bg-glass border-glass-border text-text-secondary hover:text-text-primary hover:border-glow"
                   }`}
                 >
                   <cat.icon className="w-4 h-4" /> {cat.name}
@@ -333,7 +333,7 @@ export default function ForgePage() {
                                 setIsAdding(false);
                             }
                         }}
-                        className="px-4 py-2 rounded-full text-sm bg-glow text-void font-medium"
+                        className="px-4 py-2 rounded-full text-sm bg-blue-600 text-white font-medium"
                     >
                         Add
                     </button>
@@ -341,7 +341,7 @@ export default function ForgePage() {
               ) : (
                 <button
                     onClick={() => setIsAdding(true)}
-                    className="px-4 py-2 rounded-full text-sm bg-glass border border-dashed border-text-muted text-text-secondary hover:border-text-primary hover:text-white transition-all"
+                    className="px-4 py-2 rounded-full text-sm bg-glass border border-dashed border-text-muted text-text-secondary hover:border-text-primary hover:text-text-primary transition-all"
                 >
                     + Custom
                 </button>
@@ -355,7 +355,7 @@ export default function ForgePage() {
               <button
                 onClick={toggleRecording}
                 className={`p-1.5 rounded-full transition-all ${
-                  isRecording ? "bg-red-500/20 text-red-500 animate-pulse" : "bg-white/5 text-text-muted hover:text-white"
+                  isRecording ? "bg-red-500/20 text-red-500 animate-pulse" : "bg-glass text-text-muted hover:text-text-primary"
                 }`}
                 title="Toggle Voice Input"
               >
@@ -374,7 +374,7 @@ export default function ForgePage() {
           <button
             onClick={handleForge}
             disabled={!selected || !idea.trim() || isForging}
-            className="w-full bg-white text-void py-4 rounded-full font-bold text-base shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:bg-[#f0f0f0] hover:shadow-[0_0_50px_rgba(255,255,255,0.35)] transition-all duration-500 hover:-translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2.5"
+            className="w-full bg-blue-600 text-white py-4 rounded-full font-bold text-base shadow-[0_0_30px_rgba(37,99,235,0.3)] hover:bg-blue-700 hover:shadow-[0_0_50px_rgba(37,99,235,0.45)] transition-all duration-500 hover:-translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2.5"
           >
             {isForging ? (
               <><Loader2 className="w-4 h-4 animate-spin" /> {t("Forging")}</>
@@ -406,10 +406,10 @@ export default function ForgePage() {
                 <span className="text-xs font-medium text-text-muted tracking-wide">FORGING YOUR PROMPT...</span>
               </div>
               <div className="p-5 rounded-2xl bg-gradient-to-br from-surface to-deep border border-glass-border space-y-3">
-                <div className="h-3 w-3/4 bg-white/10 rounded-full" />
-                <div className="h-3 w-full bg-white/10 rounded-full" />
-                <div className="h-3 w-5/6 bg-white/10 rounded-full" />
-                <div className="h-3 w-2/3 bg-white/10 rounded-full" />
+                <div className="h-3 w-3/4 bg-slate-300 rounded-full" />
+                <div className="h-3 w-full bg-slate-300 rounded-full" />
+                <div className="h-3 w-5/6 bg-slate-300 rounded-full" />
+                <div className="h-3 w-2/3 bg-slate-300 rounded-full" />
               </div>
             </div>
           )}

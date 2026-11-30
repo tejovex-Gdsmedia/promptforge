@@ -23,9 +23,9 @@ export default function Live3DBackground() {
 
     // Gradient mesh: flowing blobs
     const blobs = [
-      { x: 0.2, y: 0.3, r: 0.4, speedX: 0.0003, speedY: 0.0002, color: [255, 100, 80] },
-      { x: 0.7, y: 0.6, r: 0.5, speedX: -0.00025, speedY: 0.00015, color: [80, 150, 255] },
-      { x: 0.5, y: 0.2, r: 0.35, speedX: 0.0002, speedY: -0.0003, color: [255, 200, 50] },
+      { x: 0.2, y: 0.3, r: 0.4, speedX: 0.0003, speedY: 0.0002, color: [37, 99, 235] },
+      { x: 0.7, y: 0.6, r: 0.5, speedX: -0.00025, speedY: 0.00015, color: [96, 165, 250] },
+      { x: 0.5, y: 0.2, r: 0.35, speedX: 0.0002, speedY: -0.0003, color: [14, 165, 233] },
     ];
 
     let animId: number;
@@ -41,15 +41,15 @@ export default function Live3DBackground() {
           bx * w, by * h, 0,
           bx * w, by * h, b.r * Math.min(w, h)
         );
-        grad.addColorStop(0, `rgba(${b.color[0]}, ${b.color[1]}, ${b.color[2]}, 0.15)`);
-        grad.addColorStop(0.5, `rgba(${b.color[0]}, ${b.color[1]}, ${b.color[2]}, 0.05)`);
+        grad.addColorStop(0, `rgba(${b.color[0]}, ${b.color[1]}, ${b.color[2]}, 0.10)`);
+        grad.addColorStop(0.5, `rgba(${b.color[0]}, ${b.color[1]}, ${b.color[2]}, 0.03)`);
         grad.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
       });
 
       // Subtle moving lines
-      ctx.strokeStyle = "rgba(255,255,255,0.03)";
+      ctx.strokeStyle = "rgba(37,99,235,0.06)";
       ctx.lineWidth = 1;
       for (let i = 0; i < 5; i++) {
         const y = ((t * 0.2 + i * 0.25) % 1) * h;

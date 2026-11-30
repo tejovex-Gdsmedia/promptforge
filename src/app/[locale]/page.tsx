@@ -16,23 +16,23 @@ export default function LandingPage() {
 
       {/* Subtle ambient gradient */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full bg-gradient-to-br from-[#1a1a1a] via-[#030303] to-transparent opacity-50 blur-[120px]" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-tl from-[#111] via-[#030303] to-transparent opacity-40 blur-[100px]" />
+        <div className="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full bg-gradient-to-br from-blue-100 via-blue-50 to-transparent opacity-70 blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-tl from-sky-100 via-blue-50 to-transparent opacity-60 blur-[100px]" />
       </div>
 
       <main className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20">
         {/* Navigation */}
         <nav className="flex items-center justify-between mb-20 md:mb-32 gap-3">
           <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white text-void flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.15)]">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-[0_0_20px_rgba(37,99,235,0.3)]">
               <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <span className="text-lg sm:text-xl font-semibold tracking-tight">PromptForge</span>
           </Link>
           <div className="flex items-center gap-2 sm:gap-4">
-            <Link href="#features" className="hidden sm:inline-block text-sm text-text-secondary hover:text-white transition-colors px-4 py-2">{t("Features")}</Link>
-            <Link href="#pricing" className="hidden sm:inline-block text-sm text-text-secondary hover:text-white transition-colors px-4 py-2">{t("Pricing")}</Link>
-            <a href={forgeHref} className="text-sm bg-white text-void px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-medium hover:bg-[#f0f0f0] transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)] whitespace-nowrap">{t("GetStarted")}</a>
+            <Link href="#features" className="hidden sm:inline-block text-sm text-text-secondary hover:text-text-primary transition-colors px-4 py-2">{t("Features")}</Link>
+            <Link href="#pricing" className="hidden sm:inline-block text-sm text-text-secondary hover:text-text-primary transition-colors px-4 py-2">{t("Pricing")}</Link>
+            <a href={forgeHref} className="text-sm bg-blue-600 text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-medium hover:bg-blue-700 transition-all shadow-[0_0_20px_rgba(37,99,235,0.25)] whitespace-nowrap">{t("GetStarted")}</a>
           </div>
         </nav>
 
@@ -66,12 +66,12 @@ export default function LandingPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
             >
-              <a href={forgeHref} className="inline-flex items-center justify-center gap-2.5 bg-white text-void px-8 py-4 rounded-full font-semibold text-base shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:bg-[#f0f0f0] hover:shadow-[0_0_50px_rgba(255,255,255,0.35)] transition-all duration-500 hover:-translate-y-0.5">
+              <a href={forgeHref} className="inline-flex items-center justify-center gap-2.5 bg-blue-600 text-white px-8 py-4 rounded-full font-semibold text-base shadow-[0_0_30px_rgba(37,99,235,0.3)] hover:bg-blue-700 hover:shadow-[0_0_50px_rgba(37,99,235,0.45)] transition-all duration-500 hover:-translate-y-0.5">
                 {t("StartForging")} <ArrowRight className="w-4 h-4" />
               </a>
               <Link
                 href={forgeHref}
-                className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full border border-glass-border text-white hover:border-glow hover:bg-glass transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full border border-glass-border text-text-primary hover:border-glow hover:bg-glass transition-all duration-300"
               >
                 {t("ExploreFeatures")}
               </Link>
@@ -181,7 +181,7 @@ export default function LandingPage() {
           <GlassCard className="p-6 sm:p-12">
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl mb-4 md:mb-6">Start Free. Scale as you grow.</h2>
             <p className="text-text-secondary text-base sm:text-lg mb-8">Unlimited generations with the core engine. Pro unlocks history, favorites, multi-language, and team collaboration.</p>
-            <a href={forgeHref} className="inline-block bg-white text-void px-10 py-4 rounded-full font-bold text-lg hover:bg-[#f0f0f0] shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all hover:-translate-y-1">{t("GetStartedFree")}</a>
+            <a href={forgeHref} className="inline-block bg-blue-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-blue-700 shadow-[0_0_30px_rgba(37,99,235,0.3)] transition-all hover:-translate-y-1">{t("GetStartedFree")}</a>
           </GlassCard>
         </section>
 

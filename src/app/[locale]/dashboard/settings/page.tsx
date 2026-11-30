@@ -35,7 +35,7 @@ export default function SettingsPage() {
 
   return (
     <div className="min-h-screen bg-void text-text-primary pt-28 px-6 pb-20">
-      <Toaster theme="dark" position="top-right" />
+      <Toaster theme="light" position="top-right" />
       <div className="max-w-3xl mx-auto space-y-6">
         <div className="mb-12">
           <h1 className="font-serif text-4xl font-medium mb-2">Account Settings</h1>
@@ -44,7 +44,7 @@ export default function SettingsPage() {
 
         <GlassCard className="p-8">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-glow to-void flex items-center justify-center shadow-lg shadow-glow/20">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center shadow-lg shadow-blue-600/25">
               <User className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -78,7 +78,7 @@ export default function SettingsPage() {
 
         <GlassCard className="p-8">
           <div className="flex items-center gap-4 mb-6">
-            <Shield className="w-5 h-5 text-glow" />
+            <Shield className="w-5 h-5 text-blue-600" />
             <div>
               <h2 className="text-xl font-medium">Security</h2>
               <p className="text-sm text-text-muted">Manage your account security settings.</p>

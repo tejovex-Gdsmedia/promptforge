@@ -84,8 +84,6 @@ export default function DashboardPage() {
     </div>
   );
 
-  const goldPalette = ["#C9B38B", "#8A7F6A", "#A89884", "#D4C6A8", "#7A6A5A"];
-
   return (
     <div className="min-h-screen bg-void text-text-primary p-6 pt-10">
       <NoiseOverlay />
@@ -135,12 +133,12 @@ export default function DashboardPage() {
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={stats.byProfession}>
-                <XAxis dataKey="name" stroke="#666" tick={{ fontSize: 11 }} interval={0} angle={-30} textAnchor="end" height={60} />
-                <YAxis stroke="#666" tick={{ fontSize: 11 }} />
+                <XAxis dataKey="name" stroke="#64748B" tick={{ fontSize: 11 }} interval={0} angle={-30} textAnchor="end" height={60} />
+                <YAxis stroke="#64748B" tick={{ fontSize: 11 }} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: "#0A0A0B", border: "1px solid #1F1F22", borderRadius: "12px", color: "#F5F2EB" }}
+                  contentStyle={{ backgroundColor: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: "12px", color: "#0F172A" }}
                 />
-                <Bar dataKey="count" radius={[6, 6, 0, 0]} fill="#C9B38B" />
+                <Bar dataKey="count" radius={[6, 6, 0, 0]} fill="#2563EB" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -152,12 +150,12 @@ export default function DashboardPage() {
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={stats.recentActivity}>
-                <XAxis dataKey="date" stroke="#666" tick={{ fontSize: 11 }} />
-                <YAxis stroke="#666" tick={{ fontSize: 11 }} />
+                <XAxis dataKey="date" stroke="#64748B" tick={{ fontSize: 11 }} />
+                <YAxis stroke="#64748B" tick={{ fontSize: 11 }} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: "#0A0A0B", border: "1px solid #1F1F22", borderRadius: "12px", color: "#F5F2EB" }}
+                  contentStyle={{ backgroundColor: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: "12px", color: "#0F172A" }}
                 />
-                <Area type="monotone" dataKey="count" stroke="#C9B38B" fill="#C9B38B" fillOpacity={0.15} strokeWidth={2} />
+                <Area type="monotone" dataKey="count" stroke="#2563EB" fill="#2563EB" fillOpacity={0.15} strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -174,8 +172,8 @@ export default function DashboardPage() {
               <PieChart>
                 <Pie
                   data={[
-                    { name: "Optimized", value: stats.optimizedPercent, fill: "#C9B38B" },
-                    { name: "Standard", value: 100 - stats.optimizedPercent, fill: "#161618" },
+                    { name: "Optimized", value: stats.optimizedPercent, fill: "#2563EB" },
+                    { name: "Standard", value: 100 - stats.optimizedPercent, fill: "#E2E8F0" },
                   ]}
                   cx="50%" cy="50%" innerRadius={50} outerRadius={80}
                   dataKey="value"
@@ -197,12 +195,12 @@ export default function DashboardPage() {
           <div className="h-48">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart layout="vertical" data={stats.byProfession}>
-                <XAxis type="number" stroke="#666" tick={{ fontSize: 11 }} />
-                <YAxis type="category" dataKey="name" stroke="#F5F2EB" tick={{ fontSize: 11 }} width={80} />
+                <XAxis type="number" stroke="#64748B" tick={{ fontSize: 11 }} />
+                <YAxis type="category" dataKey="name" stroke="#0F172A" tick={{ fontSize: 11 }} width={80} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: "#0A0A0B", border: "1px solid #1F1F22", borderRadius: "12px", color: "#F5F2EB" }}
+                  contentStyle={{ backgroundColor: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: "12px", color: "#0F172A" }}
                 />
-                <Bar dataKey="count" radius={[0, 4, 4, 0]} fill="#C9B38B" />
+                <Bar dataKey="count" radius={[0, 4, 4, 0]} fill="#2563EB" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -227,7 +225,7 @@ export default function DashboardPage() {
             URL.revokeObjectURL(url);
             toast.success("Analytics exported");
           }}
-          className="magnetic-btn inline-flex items-center gap-2.5 bg-white text-void px-6 py-2.5 rounded-full font-medium text-sm hover:bg-gold hover:text-void transition-all duration-300 shadow-[0_0_20px_rgba(201,179,139,0.2)]"
+          className="magnetic-btn inline-flex items-center gap-2.5 bg-blue-600 text-white px-6 py-2.5 rounded-full font-medium text-sm hover:bg-blue-700 transition-all duration-300 shadow-[0_0_20px_rgba(37,99,235,0.25)]"
         >
           <Download className="w-4 h-4" /> Export CSV
         </button>

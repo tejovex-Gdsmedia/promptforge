@@ -119,7 +119,7 @@ export default function ForgePage() {
               key={p}
               onClick={() => setSelected(p)}
               className={`px-4 py-3 rounded-xl border transition-all text-sm font-medium ${
-                selected === p ? "bg-white text-void border-white" : "bg-transparent border-glass-border text-text-secondary hover:border-glow"
+                selected === p ? "bg-blue-600 text-white border-blue-600" : "bg-transparent border-glass-border text-text-secondary hover:border-glow"
               }`}
             >
               {p}
@@ -166,7 +166,7 @@ export default function ForgePage() {
               key={cat}
               onClick={() => setFilterProf(cat)}
               className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
-                filterProf === cat ? "bg-white text-void border-white" : "bg-transparent border-glass-border text-text-secondary hover:border-glow"
+                filterProf === cat ? "bg-blue-600 text-white border-blue-600" : "bg-transparent border-glass-border text-text-secondary hover:border-glow"
               }`}
             >
               {cat}
