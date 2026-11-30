@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Sparkles, BarChart3, History, Settings, Menu, X } from "lucide-react";
 import { useLocale } from "next-intl";
@@ -25,9 +26,10 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[64px] lg:h-[72px] flex items-center justify-between">
         <Link
           href="/"
-          className="font-serif text-xl lg:text-2xl font-medium tracking-tight text-text-primary hover:text-gold transition-colors duration-500"
+          className="flex items-center gap-2 font-serif text-xl lg:text-2xl font-medium tracking-tight text-text-primary hover:text-gold transition-colors duration-500"
           onClick={() => setOpen(false)}
         >
+          <Image src="/tejovex-logo.png" alt="Tejovex" width={32} height={32} className="w-6 h-6 lg:w-7 lg:h-7 object-contain" priority />
           PromptForge
         </Link>
 
